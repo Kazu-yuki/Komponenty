@@ -153,3 +153,110 @@
   color: #626d7b;
   font-size: 14px;
 }
+
+
+/* Formularz dodawania samochodu */
+.formularz-samochodu {
+  margin-top: 25px;
+  padding: 26px;
+  background: #f9fafc;
+  border: 1px solid #edf0f4;
+  border-radius: 14px;
+}
+
+.formularz-samochodu h3 {
+  margin: 0 0 22px;
+  color: #202936;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Układ pól formularza */
+.pola-formularza {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pole-formularza {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pole-formularza label {
+  color: #626d7b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pole-formularza input,
+.pole-formularza select,
+.pole-formularza textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #e1e6ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #252b35;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pole-formularza input:focus,
+.pole-formularza select:focus,
+.pole-formularza textarea:focus {
+  border-color: #7da6d1;
+  box-shadow: 0 0 0 3px rgba(71, 125, 181, 0.1);
+}
+
+.pole-formularza textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.pole-opis {
+  grid-column: 1 / -1;
+}
+
+/* Przycisk dodawania */
+.przycisk-dodaj {
+  margin-top: 22px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #477db5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.przycisk-dodaj:hover {
+  background: #376a9f;
+  transform: translateY(-1px);
+}
+
+/* Dopasowanie formularza do mniejszych ekranów */
+@media (max-width: 900px) {
+  .pola-formularza {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .pola-formularza {
+    grid-template-columns: 1fr;
+  }
+
+  .pole-opis {
+    grid-column: auto;
+  }
+
+  .formularz-samochodu {
+    padding: 18px;
+  }
+}
