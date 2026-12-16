@@ -1,4 +1,5 @@
 import './App.css'
+import OfertaSamochodow from './OfertaSamochodow';
 
 function App() {
   return (
@@ -20,7 +21,7 @@ function App() {
         </header>
 
         <section className="dashboard">
-          <h2>Dzień dobry!</h2>
+          <OfertaSamochodow />
         </section>
 
       </main>

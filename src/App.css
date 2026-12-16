@@ -133,3 +133,23 @@
     padding: 20px;
   }
 }
+
+.karta-samochodu {
+  padding: 24px;
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(30, 45, 65, 0.04);
+}
+
+.karta-samochodu h3 {
+  margin-top: 0;
+  color: #202936;
+  font-size: 19px;
+}
+
+.karta-samochodu p {
+  color: #626d7b;
+  font-size: 14px;
+}
