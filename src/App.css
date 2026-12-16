@@ -1,0 +1,135 @@
+
+/* Główny układ */
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f8fa;
+}
+
+/* Menu boczne */
+.sidebar {
+  width: 265px;
+  min-height: 100vh;
+  padding: 38px 24px;
+  background: #ffffff;
+  border-right: 1px solid #eceef2;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  margin: 0 0 58px;
+  color: #202936;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  line-height: 1.35;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar nav p {
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 9px;
+  color: #777f8d;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar nav p:hover {
+  background: #f0f5fc;
+  color: #477db5;
+}
+
+/* Główna część */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background: #f7f8fa;
+}
+
+/* Górny pasek */
+.topbar {
+  display: flex;
+  align-items: center;
+  min-height: 86px;
+  padding: 20px 46px;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #eceef2;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #202936;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+/* Główna zawartość */
+.dashboard {
+  margin: 38px 46px;
+  min-height: 240px;
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #edf0f4;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(30, 45, 65, 0.035);
+}
+
+.dashboard h2 {
+  margin: 0;
+  color: #202936;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1.1px;
+}
+
+/* Mniejsze ekrany */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+    padding: 28px 16px;
+  }
+
+  .topbar {
+    padding: 20px 25px;
+  }
+
+  .dashboard {
+    margin: 24px;
+    padding: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 145px;
+    padding: 20px 10px;
+  }
+
+  .sidebar h2 {
+    font-size: 16px;
+  }
+
+  .sidebar nav p {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .topbar h1 {
+    font-size: 18px;
+  }
+
+  .dashboard {
+    margin: 16px;
+    padding: 20px;
+  }
+}
