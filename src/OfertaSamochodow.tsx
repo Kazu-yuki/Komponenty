@@ -1,19 +1,6 @@
-import { useState } from "react";
+import { useState } from 'react';
+import type { Samochod, StatusDostepnosci } from './types/Samochod';
 
-type StatusDostepnosci = 'dostępny' | 'zarezerwowany' | 'sprzedany';
-
-interface Samochod {
-    id: number;
-    marka: string;
-    model: string;
-    rokProdukcji: number;
-    przebieg: number;
-    cena: number;
-    vin: string;
-    rodzajPaliwa: string;
-    statusDostepnosci: StatusDostepnosci;
-    opis: string;
-}
 
 function OfertaSamochodow() {
     const [samochody, setSamochody] = useState<Samochod[]>([
