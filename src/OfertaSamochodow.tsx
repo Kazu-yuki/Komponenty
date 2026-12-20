@@ -40,6 +40,7 @@ function OfertaSamochodow() {
     const [statusDostepnosci, setStatusDostepnosci] = useState<StatusDostepnosci>('dostępny');
     const [opis, setOpis] = useState('');
     const [blad, setBlad] = useState('');
+    const [edytowanySamochod, setEdytowanySamochod] = useState<number | null>(null);
 
     const dodajSamochod = () => {
         if (!marka || !model || !rokProdukcji || !przebieg || !cena || !vin || !rodzajPaliwa || !opis)
@@ -95,6 +96,54 @@ function OfertaSamochodow() {
             setStatusDostepnosci('dostępny');
             setOpis('');
         }
+
+        if (edytowanySamochod !== null) {
+            setSamochody(samochody.map((samochod) => samochod.id === edytowanySamochod ? {
+                ...samochod, 
+                marka: marka,
+                model: model,
+                rokProdukcji: Number(rokProdukcji),
+                przebieg: Number(przebieg),
+                cena: Number(cena),
+                vin: vin,
+                rodzajPaliwa: rodzajPaliwa,
+                statusDostepnosci: statusDostepnosci,
+                opis: opis
+            }
+            : samochod
+        ));
+
+        setEdytowanySamochod(null);
+        setMarka('');
+        setModel('');
+        setRokProdukcji('');
+        setPrzebieg('');
+        setCena('');
+        setVin('');
+        setRodzajPaliwa('');
+        setStatusDostepnosci('dostępny');
+        setOpis('');
+
+        return;
+        }
+    };
+
+    const edytujSamochod = (id: number) => {
+        const samochod = samochody.find((s) => s.id === id);
+
+        if (samochod) {
+            setEdytowanySamochod(id);
+            setMarka(samochod.marka);
+            setModel(samochod.model);
+            setRokProdukcji(String(samochod.rokProdukcji));
+            setPrzebieg(String(samochod.przebieg));
+            setCena(String(samochod.cena));
+            setVin(samochod.vin);
+            setRodzajPaliwa(samochod.rodzajPaliwa);
+            setStatusDostepnosci(samochod.statusDostepnosci);
+            setOpis(samochod.opis);
+            setBlad('');
+        }
     };
 
     return (
@@ -102,7 +151,7 @@ function OfertaSamochodow() {
             <h2>Oferta samochodów</h2>
 
             <form className="formularz-samochodu">
-                <h3>Dodaj samochód</h3>
+                <h3>{edytowanySamochod !== null ? 'Edytuj samochód' : 'Dodaj samochód'}</h3>
 
                 {blad && <p>{blad}</p>}
 
@@ -157,7 +206,7 @@ function OfertaSamochodow() {
                     </div>
                 </div>
 
-                <button className="przycisk-dodaj" type="button" onClick={dodajSamochod}>Dodaj samochód</button>
+                <button className="przycisk-dodaj" type="button" onClick={dodajSamochod}>{edytowanySamochod !== null ? 'Zapisz zmiany' : 'Dodaj samochód'}</button>
             </form>
 
 
@@ -168,6 +217,7 @@ function OfertaSamochodow() {
                     <p>Przebieg: {samochod.przebieg} km</p>
                     <p>Cena: {samochod.cena} zł</p>
                     <p>Status: {samochod.statusDostepnosci}</p>
+                    <button className="przycisk-edytuj" onClick={() => edytujSamochod(samochod.id)}>Edytuj</button>
                 </div>
             ))}
         </div>

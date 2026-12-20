@@ -1,12 +1,9 @@
-
-/* Główny układ */
 .app {
   display: flex;
   min-height: 100vh;
   background: #f7f8fa;
 }
 
-/* Menu boczne */
 .sidebar {
   width: 265px;
   min-height: 100vh;
@@ -48,14 +45,12 @@
   color: #477db5;
 }
 
-/* Główna część */
 .main-content {
   flex: 1;
   min-width: 0;
   background: #f7f8fa;
 }
 
-/* Górny pasek */
 .topbar {
   display: flex;
   align-items: center;
@@ -73,7 +68,6 @@
   letter-spacing: -0.8px;
 }
 
-/* Główna zawartość */
 .dashboard {
   margin: 38px 46px;
   min-height: 240px;
@@ -92,7 +86,6 @@
   letter-spacing: -1.1px;
 }
 
-/* Mniejsze ekrany */
 @media (max-width: 768px) {
   .sidebar {
     width: 200px;
@@ -154,8 +147,6 @@
   font-size: 14px;
 }
 
-
-/* Formularz dodawania samochodu */
 .formularz-samochodu {
   margin-top: 25px;
   padding: 26px;
@@ -171,7 +162,6 @@
   font-weight: 700;
 }
 
-/* Układ pól formularza */
 .pola-formularza {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -221,7 +211,6 @@
   grid-column: 1 / -1;
 }
 
-/* Przycisk dodawania */
 .przycisk-dodaj {
   margin-top: 22px;
   padding: 12px 22px;
@@ -240,7 +229,24 @@
   transform: translateY(-1px);
 }
 
-/* Dopasowanie formularza do mniejszych ekranów */
+.przycisk-edytuj {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #477db5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.przycisk-edytuj:hover {
+  background: #376a9f;
+  transform: translateY(-1px);
+}
+
 @media (max-width: 900px) {
   .pola-formularza {
     grid-template-columns: repeat(2, 1fr);
