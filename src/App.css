@@ -266,3 +266,22 @@
     padding: 18px;
   }
 }
+
+.przycisk-usun {
+  margin-top: 12px;
+  margin-left: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #d9534f;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.przycisk-usun:hover {
+  background: #c43d39;
+  transform: translateY(-1px);
+}

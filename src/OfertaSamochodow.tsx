@@ -71,32 +71,6 @@ function OfertaSamochodow() {
             return;
         }
 
-        if (marka && model && rokProdukcji && przebieg && cena && vin && rodzajPaliwa && opis) {
-            const nowySamochod: Samochod = {
-                id: samochody.length + 1,
-                marka: marka,
-                model: model,
-                rokProdukcji: Number(rokProdukcji),
-                przebieg: Number(przebieg),
-                cena: Number(cena),
-                vin: vin,
-                rodzajPaliwa: rodzajPaliwa,
-                statusDostepnosci: statusDostepnosci,
-                opis: opis
-            };
-            setSamochody([...samochody, nowySamochod]);
-
-            setMarka('');
-            setModel('');
-            setRokProdukcji('');
-            setPrzebieg('');
-            setCena('');
-            setVin('');
-            setRodzajPaliwa('');
-            setStatusDostepnosci('dostępny');
-            setOpis('');
-        }
-
         if (edytowanySamochod !== null) {
             setSamochody(samochody.map((samochod) => samochod.id === edytowanySamochod ? {
                 ...samochod, 
@@ -109,11 +83,35 @@ function OfertaSamochodow() {
                 rodzajPaliwa: rodzajPaliwa,
                 statusDostepnosci: statusDostepnosci,
                 opis: opis
-            }
-            : samochod
-        ));
+            }: samochod));
 
-        setEdytowanySamochod(null);
+            setEdytowanySamochod(null);
+            setMarka('');
+            setModel('');
+            setRokProdukcji('');
+            setPrzebieg('');
+            setCena('');
+            setVin('');
+            setRodzajPaliwa('');
+            setStatusDostepnosci('dostępny');
+            setOpis('');
+
+            return;
+        }
+
+        const nowySamochod: Samochod = {
+            id: samochody.length > 0 ? Math.max(...samochody.map((samochod) => samochod.id)) + 1 : 1,
+            marka: marka,
+            model: model,
+            rokProdukcji: Number(rokProdukcji),
+            przebieg: Number(przebieg),
+            cena: Number(cena),
+            vin: vin,
+            rodzajPaliwa: rodzajPaliwa,
+            statusDostepnosci: statusDostepnosci,
+            opis: opis
+        };
+        setSamochody([...samochody, nowySamochod]);
         setMarka('');
         setModel('');
         setRokProdukcji('');
@@ -123,9 +121,6 @@ function OfertaSamochodow() {
         setRodzajPaliwa('');
         setStatusDostepnosci('dostępny');
         setOpis('');
-
-        return;
-        }
     };
 
     const edytujSamochod = (id: number) => {
@@ -145,6 +140,23 @@ function OfertaSamochodow() {
             setBlad('');
         }
     };
+
+    const usunSamochod = (id: number) => {
+        if (edytowanySamochod === id) {
+            setEdytowanySamochod(null);
+            setMarka('');
+            setModel('');
+            setRokProdukcji('');
+            setPrzebieg('');
+            setCena('');
+            setVin('');
+            setRodzajPaliwa('');
+            setStatusDostepnosci('dostępny');
+            setOpis('');
+            setBlad('');
+        }
+        setSamochody(samochody.filter((samochod) => samochod.id !== id));
+    }
 
     return (
         <div>
@@ -218,6 +230,7 @@ function OfertaSamochodow() {
                     <p>Cena: {samochod.cena} zł</p>
                     <p>Status: {samochod.statusDostepnosci}</p>
                     <button className="przycisk-edytuj" onClick={() => edytujSamochod(samochod.id)}>Edytuj</button>
+                    <button className="przycisk-usun" onClick={() => usunSamochod(samochod.id)}>Usuń</button>
                 </div>
             ))}
         </div>
