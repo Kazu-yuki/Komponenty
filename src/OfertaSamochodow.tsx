@@ -39,8 +39,37 @@ function OfertaSamochodow() {
     const [rodzajPaliwa, setRodzajPaliwa] = useState('');
     const [statusDostepnosci, setStatusDostepnosci] = useState<StatusDostepnosci>('dostępny');
     const [opis, setOpis] = useState('');
+    const [blad, setBlad] = useState('');
 
     const dodajSamochod = () => {
+        if (!marka || !model || !rokProdukcji || !przebieg || !cena || !vin || !rodzajPaliwa || !opis)
+        {
+            setBlad('Aby dodać nowy samochód najpierw uzupełnij wszystkie pola');
+            return;
+        }
+        setBlad('');
+
+        const aktualnyRok = new Date().getFullYear();
+        if (Number(rokProdukcji) > aktualnyRok) {
+            setBlad('Rok produkcji nie może być z przyszłości');
+            return;
+        }
+
+        if (Number(przebieg) < 0) {
+            setBlad('Przebieg samochodu nie może być liczbą ujemną');
+            return;
+        }
+
+        if (Number(cena) <= 0) {
+            setBlad('Cena samochodu nie może być mniejsza niż 0');
+                return;
+        }
+
+        if (vin.length !== 17) {
+            setBlad('Numer VIN samochodu musi składać się z dokładnie 17 znaków');
+            return;
+        }
+
         if (marka && model && rokProdukcji && przebieg && cena && vin && rodzajPaliwa && opis) {
             const nowySamochod: Samochod = {
                 id: samochody.length + 1,
@@ -74,6 +103,8 @@ function OfertaSamochodow() {
 
             <form className="formularz-samochodu">
                 <h3>Dodaj samochód</h3>
+
+                {blad && <p>{blad}</p>}
 
                 <div className="pola-formularza">
                     <div className="pole-formularza">
