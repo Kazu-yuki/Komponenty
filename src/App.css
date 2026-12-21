@@ -285,3 +285,31 @@
   background: #c43d39;
   transform: translateY(-1px);
 }
+
+.wyszukiwanie-samochodow {
+  margin-top: 18px;
+  margin-bottom: 25px;
+}
+
+.wyszukiwanie-samochodow input {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px 15px;
+  border: 1px solid #e1e6ed;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #252b35;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wyszukiwanie-samochodow input:focus {
+  border-color: #7da6d1;
+  box-shadow: 0 0 0 3px rgba(71, 125, 181, 0.1);
+}
+
+.wyszukiwanie-samochodow input::placeholder {
+  color: #929baa;
+}
