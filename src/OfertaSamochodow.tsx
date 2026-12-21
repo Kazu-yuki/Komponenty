@@ -42,6 +42,7 @@ function OfertaSamochodow() {
     const [blad, setBlad] = useState('');
     const [edytowanySamochod, setEdytowanySamochod] = useState<number | null>(null);
     const [szukany, setSzukany] = useState('');
+    const [wybranyStatus, setWybranyStatus] = useState('wszystkie');
 
     const dodajSamochod = () => {
         if (!marka || !model || !rokProdukcji || !przebieg || !cena || !vin || !rodzajPaliwa || !opis)
@@ -159,7 +160,7 @@ function OfertaSamochodow() {
         setSamochody(samochody.filter((samochod) => samochod.id !== id));
     }
 
-    const filtrowanie = samochody.filter((samochod) => samochod.marka.toUpperCase().includes(szukany.toUpperCase()) || samochod.model.toUpperCase().includes(szukany.toUpperCase()));
+    const wyszukiwanieFiltrowanie = samochody.filter((samochod) => (samochod.marka.toUpperCase().includes(szukany.toUpperCase()) || samochod.model.toUpperCase().includes(szukany.toUpperCase())) && (wybranyStatus === 'wszystkie' || samochod.statusDostepnosci === wybranyStatus));
 
     return (
         <div>
@@ -168,6 +169,13 @@ function OfertaSamochodow() {
             <div className="wyszukiwanie-samochodow">
                 <input type="text" placeholder="Wyszukaj samochód" value={szukany} onChange={(e) => setSzukany(e.target.value)}/>
             </div>
+
+            <select className="filtrowanie-statusu" value={wybranyStatus} onChange={(e) => setWybranyStatus(e.target.value)}>
+                <option value="wszystkie">Wszystkie statusy</option>
+                <option value="dostępny">Dostępny</option>
+                <option value="zarezerwowany">Zarezerwowany</option>
+                <option value="sprzedany">Sprzedany</option>
+            </select>
 
             <form className="formularz-samochodu">
                 <h3>{edytowanySamochod !== null ? 'Edytuj samochód' : 'Dodaj samochód'}</h3>
@@ -229,7 +237,7 @@ function OfertaSamochodow() {
             </form>
 
 
-            {filtrowanie.map((samochod) => (
+            {wyszukiwanieFiltrowanie.map((samochod) => (
                 <div key={samochod.id} className="karta-samochodu">
                     <h3>{samochod.marka} {samochod.model}</h3>
                     <p>Rok produkcji: {samochod.rokProdukcji}</p>
