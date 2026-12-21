@@ -43,6 +43,7 @@ function OfertaSamochodow() {
     const [edytowanySamochod, setEdytowanySamochod] = useState<number | null>(null);
     const [szukany, setSzukany] = useState('');
     const [wybranyStatus, setWybranyStatus] = useState('wszystkie');
+    const [sortowanie, setSortowanie] = useState('brak');
 
     const dodajSamochod = () => {
         if (!marka || !model || !rokProdukcji || !przebieg || !cena || !vin || !rodzajPaliwa || !opis)
@@ -162,6 +163,20 @@ function OfertaSamochodow() {
 
     const wyszukiwanieFiltrowanie = samochody.filter((samochod) => (samochod.marka.toUpperCase().includes(szukany.toUpperCase()) || samochod.model.toUpperCase().includes(szukany.toUpperCase())) && (wybranyStatus === 'wszystkie' || samochod.statusDostepnosci === wybranyStatus));
 
+    const posortowaneSamochody = [...wyszukiwanieFiltrowanie];
+    if (sortowanie === 'cena-rosnaco') {
+        posortowaneSamochody.sort((a, b) => a.cena - b.cena);
+    }
+    else if (sortowanie === 'cena-malejaco') {
+        posortowaneSamochody.sort((a, b) => b.cena - a.cena);
+    } 
+    else if (sortowanie === 'rokProdukcji-rosnaco') {
+        posortowaneSamochody.sort((a, b) => a.rokProdukcji - b.rokProdukcji);
+    }
+    else if (sortowanie === 'rokProdukcji-malejaco') {
+        posortowaneSamochody.sort((a, b) => b.rokProdukcji - a.rokProdukcji);
+    }
+
     return (
         <div>
             <h2>Oferta samochodów</h2>
@@ -175,6 +190,14 @@ function OfertaSamochodow() {
                 <option value="dostępny">Dostępny</option>
                 <option value="zarezerwowany">Zarezerwowany</option>
                 <option value="sprzedany">Sprzedany</option>
+            </select>
+
+            <select className="filtrowanie-statusu" value={sortowanie} onChange={(e) => setSortowanie(e.target.value)}>
+                <option value="brak">Domyślna kolejność</option>
+                <option value="cena-rosnaco">Cena rosnąco</option>
+                <option value="cena-malejaco">Cena malejąco</option>
+                <option value="rokProdukcji-rosnaco">Rok produkcji rosnąco</option>
+                <option value="rokProdukcji-malejaco">Rok produkcji malejąco</option>
             </select>
 
             <form className="formularz-samochodu">
@@ -237,7 +260,7 @@ function OfertaSamochodow() {
             </form>
 
 
-            {wyszukiwanieFiltrowanie.map((samochod) => (
+            {posortowaneSamochody.map((samochod) => (
                 <div key={samochod.id} className="karta-samochodu">
                     <h3>{samochod.marka} {samochod.model}</h3>
                     <p>Rok produkcji: {samochod.rokProdukcji}</p>
