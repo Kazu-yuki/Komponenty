@@ -327,9 +327,45 @@
     outline: none;
     cursor: pointer;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 12px;
 }
 
 .filtrowanie-statusu:focus {
     border-color: #7da6d1;
     box-shadow: 0 0 0 3px rgba(71, 125, 181, 0.1);
+}
+
+.przycisk-szczegoly {
+    margin-top: 12px;
+    margin-left: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #64748B;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.przycisk-szczegoly:hover {
+    background: #475569;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.szczegoly-samochodu {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: #F1F3F5;
+    border: 1px solid #E2E5E9;
+    border-radius: 10px;
+    color: #4B5563;
+}
+
+.szczegoly-samochodu p {
+    margin: 8px 0;
+    color: #4B5563;
+    font-size: 14px;
 }
